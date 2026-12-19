@@ -1,6 +1,6 @@
 ---
-title: "How much can a cellular automaton compute?"
-description: "Can a cell tell whether it belongs to a cluster of even or odd length if it can only interact with its two nearest neighbors?"
+title: "Elementary cellular automata"
+description: "Classification under random initial conditions, sensitivity to initial conditions and computational properties of elementary cellular automata."
 date: 2026-12-19T00:00:00-06:00
 slug: elementary-cellular-automata
 image: rule-150-diff.png
@@ -14,78 +14,95 @@ tags:
   - Emergence
 ---
 
-Consider a one-dimensional lattice of cells, each of which can be in one of two possible states, say, black or orange. At each time step, the state of a cell is determined by its current state and the states of its two nearest neighbors.
+## Agent-based modeling
 
-How many different systems can we construct with these restrictions? And how complex can their dynamics become?
+### What is agent-based modeling?
 
-These systems are known as *elementary cellular automata* (ECA).
+In agent-based modeling, a complex system is described using a *bottom-up* approach. We propose individual, autonomous agents that interact locally with one another and with their environment according to relatively simple rules. The agents are the elements that give rise to the dynamics of the system or phenomenon we are interested in studying.
 
-I first explored these systems while taking a course on agent-based modeling and simulation at UNAM. In particular, I was interested in understanding how much of the behavior of a system could be inferred from the properties of its individual components.
+As the agents interact with their environment, they can adapt and modify their behavior. With the collection of agents we seek to reproduce some of the properties of complex systems, such as emergence and self-organization. Agent-based modeling thus allows us to describe and integrate different levels of organization (Railsback and Grimm, 2019).
 
-## From local interactions to collective behavior
+### What is the bottom-up approach?
 
-Let $s_i(t)\in\{0,1\}$ be the state of the $i$-th cell at time $t$. The dynamics of the system are given by
+We start at the lower levels of organization to model a system at a higher level of organization. We first describe in detail the elements or subsystems that make up the system we want to study. We then bring these elements together and study the phenomenon or process that results from their interactions.
 
-$$
-s_i(t+1)=f(s_{i-1}(t),s_i(t),s_{i+1}(t)),
-$$
+### When do we say that a system self-organizes?
 
-where $f$ maps the states of three consecutive cells to one of the two possible states. All cells are updated simultaneously.
+When the elements of a system spontaneously tend to arrange themselves in an orderly manner, without an external agent imposing this order. This tendency of the elements to organize themselves is an emergent property of the system. We observe self-organization in the formation of patterns in biological, physical, chemical and even computational systems.
 
-Since each cell can be in two different states, there are $2^3=8$ possible configurations of the neighborhood. For each of these configurations, we can assign either a zero or a one. Thus, the total number of possible rules is
+### What is an emergent property?
 
-$$
-2^{2^3}=256.
-$$
+An individual cannot exhibit population growth, a single cell cannot form a tissue, a water molecule cannot form an ocean current, and we cannot assign a pressure or a temperature to a single atom of a pure substance. Likewise, a single cell of a cellular automaton cannot, on its own, determine the parity of a group of cells.
 
-This is a relatively small number of rules, such that we can, in principle, explore the dynamics associated with each of them.
+In each case, the property arises at a higher level of organization as a result of the interactions among the elements at a lower level of organization (Aziz-Alaoui and Bertelle, 2009).
 
-To visualize the evolution of the system, we can construct a space-time diagram, where each row corresponds to the state of the lattice at a given time and time increases downwards.
+## Elementary cellular automata
 
-For the following simulations, I used NetLogo, periodic boundary conditions and a maximum of 200 iterations.
+For this part of the exercise I used the NetLogo model `practica1_ejercicio1.nlogo`. I set the maximum number of iterations to 200 and the limits of both the \(x\) and \(y\) coordinates to \([-100,100]\). In the space-time diagrams, each row corresponds to the configuration of the automaton at a given time. Time increases from top to bottom.
 
-## How different can these rules be?
+### Classification under random initial conditions
 
-Starting from random initial conditions, one can qualitatively distinguish four types of behavior following Wolfram's classification.
+I explored the rules using random initial conditions and periodic boundary conditions. Of the four classes in Wolfram’s classification, the one I encountered most frequently during the exploration was class 2.
 
-- **Class I.** The system evolves towards a homogeneous state.
-- **Class II.** The system evolves towards a configuration of stationary or periodic structures.
-- **Class III.** The system exhibits irregular spatiotemporal patterns.
-- **Class IV.** The system exhibits localized structures that can propagate and interact with each other.
+#### Class 1. Rules 0, 40 and 224
+
+Starting from a random initial configuration, the automata in Figure 1 reach a uniform state after a few iterations. In all three cases the cells turn black. In particular, for rule 0, all the cells are already black in the second row of the diagram.
 
 <figure>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
-<img style="width:100%" src="rule-0.png" alt="Rule 0. After the initial row all cells are black.">
-<img style="width:100%" src="rule-57.png" alt="Rule 57. Repeating structures persist through time.">
-<img style="width:100%" src="rule-150.png" alt="Rule 150. Irregular orange and black patterns.">
-<img style="width:100%" src="rule-110.png" alt="Rule 110. Localized structures move through a patterned background.">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<img style="width:100%" src="rule-0.png" alt="Rule 0 turns black immediately.">
+<img style="width:100%" src="rule-40.png" alt="Rule 40 approaches a uniform state.">
+<img style="width:100%" src="rule-224.png" alt="Rule 224 approaches a uniform state.">
 </div>
-<figcaption>Figure 1. Space-time diagrams for rules 0 and 57 (top) and 150 and 110 (bottom), from left to right. The initial conditions are random and the boundary conditions are periodic.</figcaption>
+<figcaption>Figure 1. Class 1. Rules 0, 40 and 224, from left to right.</figcaption>
 </figure>
 
-All of these systems have the same number of states, the same dimensionality and the same range of interactions. The only difference between them is the function $f$.
+#### Class 2. Rules 3, 57 and 131
 
-Now, to what extent does the observed behavior depend on the initial conditions?
+In the space-time diagrams in Figure 2, the cells appear to be more or less “ordered.” They follow an alternating or periodic pattern. We can identify these states by following the structures that repeat themselves over time.
 
-## Sensitivity to initial conditions
+<figure>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<img style="width:100%" src="rule-3.png" alt="Alternating states under rule 3.">
+<img style="width:100%" src="rule-57.png" alt="Repeating bands under rule 57.">
+<img style="width:100%" src="rule-131.png" alt="Persistent patterns under rule 131.">
+</div>
+<figcaption>Figure 2. Class 2. Rules 3, 57 and 131, from left to right.</figcaption>
+</figure>
 
-Consider rule 22. If we initialize the system with a single active cell, the resulting space-time diagram exhibits a fractal structure resembling the Sierpiński triangle.
+#### Class 3. Rules 18, 22, 105 and 150
 
-However, if we evolve the same rule starting from random initial conditions, the resulting diagram appears considerably more disordered. One could think of the latter case as having multiple active cells generating structures that interact with each other.
+In Figure 3 we can distinguish recurring shapes, such as triangles and curved patterns. However, these shapes appear to be distributed at random throughout the diagram. During the time I let the systems evolve, I did not observe convergence to a uniform state, nor could I identify an oscillation or a repetition of the configuration as a whole. I could not distinguish a self-similar structure in these diagrams either.
 
-Does this imply that the dynamics of the system are chaotic?
+<figure>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<img style="width:100%" src="rule-18.png" alt="Rule 18 under random initial conditions.">
+<img style="width:100%" src="rule-22.png" alt="Irregular triangles under rule 22.">
+<img style="width:100%" src="rule-105.png" alt="Rule 105 under random initial conditions.">
+<img style="width:100%" src="rule-150.png" alt="Rule 150 under random initial conditions.">
+</div>
+<figcaption>Figure 3. Class 3. Rules 18 and 22 above, 105 and 150 below, from left to right.</figcaption>
+</figure>
 
-To explore this question, I considered two other elementary cellular automata, rules 105 and 150, both of which exhibit irregular patterns when initialized randomly.
+#### Class 4. Rules 110 and 169
 
-For each rule, I generated a random initial configuration and evolved the system. I then changed the state of a single cell in the initial configuration and evolved the system again.
+At first sight, one could mistake the space-time diagrams in Figure 4 for those of class 3. If we look more closely at rules 110 and 169, we see that although the structures vary in size, they tend to follow the same orientations. We can trace vertical and diagonal lines throughout the diagrams. This last observation is reminiscent of the repetitive patterns we found in class 2. In this sense, we could say that class 4 is intermediate between classes 2 and 3.
 
-Let $s_i(t)$ and $\tilde{s}_i(t)$ be the states of the unperturbed and perturbed systems, respectively. We can define a local measure of the difference between both systems as
+<figure>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<img style="width:100%" src="rule-110.png" alt="Diagonal structures under rule 110.">
+<img style="width:100%" src="rule-169.png" alt="Oriented structures under rule 169.">
+</div>
+<figcaption>Figure 4. Class 4. Rules 110 (left) and 169 (right).</figcaption>
+</figure>
 
-$$
-d_i(t)=|s_i(t)-\tilde{s}_i(t)|.
-$$
+### Sensitivity to initial conditions
 
-Thus, $d_i(t)=0$ if both cells are in the same state and $d_i(t)=1$ otherwise.
+To analyze whether the behavior observed in the space-time diagrams of class 3 was chaotic, I studied the sensitivity of rules 105 and 150 to initial conditions.
+
+For each rule, I generated a random initial configuration, held it fixed and let the system evolve. I then modified one bit of the same initial configuration and let the system evolve again. In particular, I changed the color of the patch at \((-77,100)\) from black to orange.
+
+I calculated the difference between the two space-time diagrams patch by patch. If a patch had the same color in both diagrams, I assigned it a difference of 0. If the colors differed, I assigned it a difference of 1. I represented the former in black and the latter in orange.
 
 <figure>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
@@ -96,72 +113,86 @@ Thus, $d_i(t)=0$ if both cells are in the same state and $d_i(t)=1$ otherwise.
 <img style="width:100%" src="rule-150-changed.png" alt="Rule 150 after changing one initial cell.">
 <img style="width:100%" src="rule-150-diff.png" alt="Differences between the two runs of rule 150.">
 </div>
-<figcaption>Figure 2. Evolution of a single-cell perturbation for rules 105 (top) and 150 (bottom). From left to right, the unperturbed system, the perturbed system and their difference. In the last column, orange cells correspond to different states and black cells to identical states.</figcaption>
+<figcaption>Figure 5. Evolution of a single-cell perturbation for rules 105 (top) and 150 (bottom). From left to right, the unperturbed system, the perturbed system and their difference. In the last column, orange cells correspond to different states and black cells to identical states.</figcaption>
 </figure>
 
-The perturbation, initially localized at a single site, propagates through the lattice. Why do differences appear on the right side of the diagram so early if the cell I changed was on the left?
+The first thing I noticed in the last column of Figure 5 was how much the difference diagrams resembled the space-time diagrams of class 3. Changing the state of a single cell in the initial configuration produced differences that extended to other cells as the system evolved. At first sight, the distribution of these differences seemed random.
 
-The boundary conditions are periodic. The first and last cells of the lattice are nearest neighbors. Thus, a perturbation propagating to the left eventually appears on the right. In either direction, information can propagate at most one lattice spacing per time step.
+Both rules were sensitive to the perturbation. However, sensitivity to initial conditions is only one of the properties used to characterize chaotic systems. In the context of iterated functions, Feldman (2012) considers four properties. The dynamical rule is deterministic, the orbits are bounded and aperiodic, and there is sensitive dependence on initial conditions.
 
-Observing that a perturbation propagates is insufficient to establish that the dynamics are chaotic.
+**Determinism.** The functions we used to evolve the automata are deterministic. Given the states of a cell and its two nearest neighbors, the state of the cell at the following iteration is uniquely determined.
 
-In fact, for a finite lattice of $N$ cells, the total number of possible configurations is $2^N$. Since the dynamics are deterministic, the system must eventually revisit a previously visited configuration and enter a periodic orbit.
+**Boundedness.** For an iterated function, the orbit is the sequence of values obtained as we iterate the function. For a cellular automaton, the orbit is the sequence of configurations through which the automaton passes. Each cell can take only two values, so on our finite lattice the orbit is bounded.
 
-How does the characteristic time associated with this recurrence scale with system size? And what happens in the limit $N\rightarrow\infty$?
+**Aperiodicity.** At first sight, the configurations in the diagrams do not seem to repeat themselves. However, for a lattice of \(N\) cells there are only \(2^N\) possible configurations. If we let the system evolve long enough, it will eventually return to a configuration it has visited before. Since the rule is deterministic, the sequence of configurations from then on will repeat itself. Thus, even if we do not observe a repetition in 200 iterations, the orbit of the finite automaton is eventually periodic.
 
-## Can a cellular automaton distinguish an even number from an odd number?
+### Computational properties
 
-Consider now rule 132.
+#### Rule 132
 
-Starting from random initial conditions, I observed that some clusters of contiguous orange cells disappeared after a certain number of iterations, while others evolved towards a single stationary cell.
+If we start with random initial conditions and let the system evolve, we see that some “clusters” of cells end up forming a vertical line, while others disappear after a certain number of iterations (Figure 6, left). By a cluster I mean one or more contiguous orange cells.
 
-What determines whether a cluster disappears?
-
-To explore this, I initialized the system with clusters of increasing size, each separated from the following cluster by a single black cell. The first cluster consisted of one orange cell, the second of two, and so on, up to a cluster of 18 cells.
+To study this rule in more detail, I fixed the initial configuration so that each cluster had one more cell than the preceding one. I started with one orange cell, followed by a black cell, two contiguous orange cells, a black cell, three contiguous orange cells, another black cell, and so on, until I reached a cluster of 18 orange cells (Figure 6, center).
 
 <figure>
-<img style="width:100%" src="rule-132.png" alt="Clusters shrink at both ends. Every other cluster leaves a vertical orange line.">
-<figcaption>Figure 3. Evolution of rule 132 for clusters of increasing size. Each vertical orange line corresponds to a cell that remains active.</figcaption>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
+<img style="width:100%" src="rule-132-random.png" alt="Some clusters leave vertical lines.">
+<img style="width:100%" src="rule-132.png" alt="Every other cluster leaves a line.">
+<img style="width:100%" src="rule-132-test.png" alt="One cluster leaves a single line.">
+</div>
+<figcaption>Figure 6. Rule 132. Random initial conditions (left), clusters of 1 to 18 cells (center) and a single cluster of unknown length (right).</figcaption>
 </figure>
 
-Clusters consisting of an even number of cells disappear, while those consisting of an odd number of cells evolve towards a single stationary cell.
+The clusters with an even number of cells disappeared, whereas those with an odd number were reduced to a single cell. At each iteration a cluster of two or more cells loses one cell at each end. Thus, a cluster of \(n\) cells, with \(n\) even, disappears after \(n/2\) iterations. A cluster of \(m\) cells, with \(m\) odd, is reduced to a single cell after \((m-1)/2\) iterations. This cell remains orange, giving rise to the vertical line in the diagram.
 
-To understand why this happens, consider the transition table associated with rule 132. Here, 1 corresponds to an orange cell and 0 to a black cell.
+We can now take an arbitrary number of contiguous orange cells and use rule 132 to determine whether this number is even or odd. In the example on the right of Figure 6, the initial number of orange cells was odd.
 
-| Neighborhood | 111 | 110 | 101 | 100 | 011 | 010 | 001 | 000 |
-|---|---|---|---|---|---|---|---|---|
-| Next state | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+#### Rule 30
 
-A cell in the interior of a cluster remains active, while the cells at its boundaries become inactive. An isolated active cell remains active indefinitely. Since a black cell always remains black, adjacent clusters cannot merge.
+Under random initial conditions, rule 30 is classified as a class 3 rule. The irregular behavior of this automaton has been used to generate pseudorandom numbers. In Figure 7 we can see that even when we fix a simple initial configuration, we recover much of the irregularity we observed with random initial conditions.
 
-Therefore, for a cluster of length $n(t)\geq 2$ surrounded by black cells, its length decreases by two cells at each iteration,
+<figure>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<img style="width:100%" src="rule-30-random.png" alt="Rule 30 with a random initial configuration.">
+<img style="width:100%" src="rule-30-fixed.png" alt="Rule 30 with a fixed initial configuration.">
+</div>
+<figcaption>Figure 7. Rule 30. Random (left) and fixed (right) initial conditions.</figcaption>
+</figure>
+
+On examining rule 30 more closely, we can describe the update as follows. First we look at the cell and its right neighbor. If both are in state 0 at time \(t\), the cell takes the state that its left neighbor had at time \(t\). Otherwise, it takes the opposite state.
+
+If \(a\), \(b\) and \(c\) are the states of the left neighbor, the cell and the right neighbor, respectively, we can express rule 30 as a function that maps three bits to one bit (Gage, Laub and McGarry),
 
 $$
-n(t+1)=n(t)-2.
+f(a,b,c)=(a+b+c+bc)\bmod 2.
 $$
 
-After $\lfloor n(0)/2\rfloor$ iterations, the remaining number of active cells is
+### Evolution of rule 22
+
+Starting with a single active cell at the center of the lattice, we obtain a fractal pattern similar to the Sierpiński triangle. When we evolve the same rule with random initial conditions (Figure 3, top right), it is difficult to distinguish any such order.
+
+One way of thinking about the second initial condition is that we have several orange cells whose descendants begin to interact as the system evolves. The space-time diagram we observe is the result of these interactions.
+
+### Cellular automata with a three-state alphabet
+
+For an elementary cellular automaton with a neighborhood of radius one and two possible states, there are 256 possible rules. To determine the state of cell \(k\) at time \(t+1\), we consider the states of cells \(k-1\), \(k\) and \(k+1\) at time \(t\). Since each cell can take two values, there are \(2^3=8\) possible configurations of the neighborhood. To each of these eight configurations we can assign either of two states for the following iteration. We therefore have \(2^8=256\) rules.
+
+We can apply the same reasoning to an automaton in which each cell can take three values, say white, gray and black, or 0, 1 and 2. We now have \(3^3=27\) configurations. Each of the 27 configurations can give rise to any of three states at the following iteration, so the number of possible rules is
 
 $$
-n_{\infty}=n(0)\bmod 2.
+3^{27}=7\,625\,597\,484\,987.
 $$
 
-Thus, by simply observing the final configuration of the system, we can determine whether the initial number of contiguous active cells was even or odd.
+We can reduce this number considerably by considering *totalistic* rules, in which the next state of the cell depends only on the average of its state and those of its two nearest neighbors. The sum of the three states can take any integer value from 0 to 6. Thus, there are only seven possible averages. Assigning one of three states to each average gives us \(3^7=2,187\) rules.
 
-None of the individual cells has access to the total number of cells in the cluster. Each cell only has information about its immediate neighborhood. The parity of the initial cluster is a global property that can be computed through local interactions.
+## References
 
-## What information is contained in the interactions?
-
-When constructing a model of a complex system, we often start by identifying its individual components and proposing a set of interactions between them. We then study the collective behavior that arises from these interactions.
-
-In the case of rule 132, we can follow this reasoning in the opposite direction.
-
-Suppose we want to construct a system capable of determining the parity of a number. What local interactions between its components would allow us to perform this computation?
-
-More generally, given a collective behavior, can we determine the microscopic rules necessary for its emergence? Are these rules unique? And how sensitive is the resulting behavior to modifications of the interactions?
-
-These questions become particularly relevant when studying biological systems, where we often have access to observations of collective behavior but only partial information about the underlying microscopic interactions.
+- Aziz-Alaoui, M. and Bertelle, C. (2009). *From System Complexity to Emergent Properties*. Springer.
+- Feldman, D. (2012). *Chaos and Fractals: An Elementary Introduction*.
+- Gage, D., Laub, E. and McGarry, B. [Cellular Automata: Is Rule 30 Random?](https://legacy.cs.indiana.edu/~dgerman/2005midwestNKSconference/dgelbm.pdf)
+- Martínez, G. J., Adamatzky, A., Hoffmann, R., Désérable, D. and Zelinka, I. [On Patterns and Dynamics of Rule 22 Cellular Automaton](https://content.wolfram.com/uploads/sites/13/2019/06/28-2-1.pdf). *Complex Systems*, 28(2).
+- Railsback, S. F. and Grimm, V. (2019). *Agent-Based and Individual-Based Modeling: A Practical Introduction*. 2nd ed. Princeton University Press.
 
 ---
 
-*Based on simulations I performed in 2023 for the course Modelación y simulación computacional basada en agentes at the Facultad de Ciencias, Universidad Nacional Autónoma de México.*
+*Translated from the first two parts of my 2023 report for Modelación y simulación computacional basada en agentes, Facultad de Ciencias, Universidad Nacional Autónoma de México.*
