@@ -127,7 +127,20 @@ In the runs with random initial conditions, I identified a glider in only one of
 
 By choosing the relative positions of two guns, for example, we can arrange for their streams to intersect. Whether two gliders actually collide will also depend on when each is emitted. In this way, the spatial arrangement and the phase of the oscillators become part of the initial conditions we need to specify.
 
-A considerably more elaborate example is [Paul Rendell’s implementation of a Turing machine](http://rendell-attic.org/gol/tm.htm) in the Game of Life. The machine he described in 2000 has three states and three symbols. A single cycle takes 11,040 generations of the cellular automaton.
+### A Turing machine in the Game of Life
+
+In the simulation on the torus, the gliders eventually destroyed the structure that produced them. In Paul Rendell’s implementation of a Turing machine, the trajectories of gliders are arranged so that their interactions with other structures allow us to store and modify information.
+
+A Turing machine reads one symbol at a time from a tape. The symbol it reads and the current state of the machine determine which symbol it writes, the direction in which it moves along the tape and its next state. In [the machine Rendell constructed in 2000](https://rendell-attic.org/gol/tm.htm), there are three states and three symbols. To carry out a single such operation, the cellular automaton evolves for 11,040 generations.
+
+<figure>
+<img style="width:100%;height:auto" src="rendell-universal.jpg" alt="A programmable machine connected to two diagonal stacks of memory cells. One holds the input and the other the program.">
+<figcaption>Figure 6. A later, universal Turing machine implemented in the Game of Life. Drawing by Alan McKenzie (2019, Fig. 3), adapted from Rendell (2009).</figcaption>
+</figure>
+
+Consider the two diagonal rows of structures in Figure 6. Each of the repeated structures is a *memory cell*. Here the word “cell” has a different meaning from the one we have been using so far. A single memory cell occupies many sites on the lattice and can confine up to three gliders. The presence or absence of a glider in each of three positions gives us eight possible combinations, so we can represent eight different symbols.
+
+In the simulation with random initial conditions, I followed a glider as it moved indefinitely across an otherwise empty lattice. In the machine, a glider can remain in motion within a memory cell while the symbol stored in that cell remains unchanged. In both cases, each site on the lattice is updated by counting its eight neighbors.
 
 ## Reversibility
 
@@ -137,12 +150,33 @@ Consider the first iteration at which the lattice was empty. At the preceding it
 
 Thus, even in a single run, we have two different predecessors for the same configuration. The Game of Life is deterministic, but it is irreversible.
 
-There are also configurations that have no predecessor at all. These are known as [Gardens of Eden](https://conwaylife.com/wiki/Garden_of_Eden). We can specify one as an initial condition, but we cannot arrive at it by applying the update rules to any other configuration.
+### Gardens of Eden
+
+In the previous example we found two predecessors for the empty lattice. There is a second way in which we can fail to reconstruct the past. We can specify a configuration for which there is no possible preceding configuration. Such a configuration is called a *Garden of Eden*. We can draw it on the lattice at time zero, but we will never obtain it after even one iteration, regardless of our choice of initial conditions.
+
+On the finite lattice I used in NetLogo, the two observations are related by a counting argument. There are 2<sup>10,000</sup> possible configurations. If we list each configuration alongside its successor, the two columns have the same length. Since the empty lattice appears more than once in the second column, at least one configuration must be missing from it.
+
+On an infinite square lattice this counting argument no longer works. The **Garden of Eden theorem**, proved in two directions by Edward Moore and John Myhill, gives us a related result. A cellular automaton on this lattice has a Garden of Eden if and only if two distinct configurations that differ at only finitely many sites have the same successor.
+
+For the Game of Life it suffices to consider an empty lattice and a lattice with a single live cell. The two configurations differ at exactly one site. The isolated cell dies and no new cells are born, so both lattices are empty after one iteration. The theorem tells us that Gardens of Eden exist, although this argument gives us no indication of what they look like.
+
+<figure>
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:12px">
+<img src="Orphan3b.png" alt="Garden of Eden 3b by Nicolay Beluchenko.">
+<img src="Orphan4.png" alt="Garden of Eden 4 by Achim Flammenkamp.">
+<img src="Orphan13x13.png" alt="A 13 by 13 orphan by Marijn Heule and collaborators.">
+</div>
+<figcaption>Figure 7. Three examples from LifeWiki, in order of appearance. Garden of Eden 3b (Nicolay Beluchenko, 2006), Garden of Eden 4 (Achim Flammenkamp, 2004) and a 13 × 13 pattern (Marijn Heule and collaborators, 2012).</figcaption>
+</figure>
+
+The finite patterns in Figure 7 are called *orphans*. Both the live and the dead cells specified in each pattern matter. No choice of cells outside the specified region can make the pattern appear after an iteration. Thus any configuration containing one of these patterns is a Garden of Eden.
 
 ## References
 
 - [Life Lexicon. Gosper glider gun](https://conwaylife.com/ref/lexicon/lex_p.htm#p30gun).
-- Rendell, P. (2000). [A Turing Machine in Conway’s Game of Life](http://rendell-attic.org/gol/tm.htm).
+- Rendell, P. (2000). [A Turing Machine in Conway’s Game of Life](https://rendell-attic.org/gol/tm.htm).
+- McKenzie, A. (2019). [Reality and Super-Reality: Properties of a Mathematical Multiverse, Figure 3](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/19103/McKenzie_2019_Axiomathes_Reality_CC.pdf?isAllowed=y&sequence=1#page=6).
+- Kari, J. [Cellular automata lecture notes, Section 2.4. Garden of Eden theorem](https://cs.ioc.ee/~silvio/2013/ca/kari-ca-notes-2011.pdf#page=26).
 - [LifeWiki. Garden of Eden](https://conwaylife.com/wiki/Garden_of_Eden).
 
 ---
