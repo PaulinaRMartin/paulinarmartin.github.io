@@ -14,35 +14,44 @@ tags:
   - Emergence
 ---
 
-## Agent-based modeling
-
-### What is agent-based modeling?
-
-In agent-based modeling, a complex system is described using a *bottom-up* approach. We propose individual, autonomous agents that interact locally with one another and with their environment according to relatively simple rules. The agents are the elements that give rise to the dynamics of the system or phenomenon we are interested in studying.
-
-As the agents interact with their environment, they can adapt and modify their behavior. With the collection of agents we seek to reproduce some of the properties of complex systems, such as emergence and self-organization. Agent-based modeling thus allows us to describe and integrate different levels of organization (Railsback and Grimm, 2019).
-
-### What is the bottom-up approach?
-
-We start at the lower levels of organization to model a system at a higher level of organization. We first describe in detail the elements or subsystems that make up the system we want to study. We then bring these elements together and study the phenomenon or process that results from their interactions.
-
-### When do we say that a system self-organizes?
-
-When the elements of a system spontaneously tend to arrange themselves in an orderly manner, without an external agent imposing this order. This tendency of the elements to organize themselves is an emergent property of the system. We observe self-organization in the formation of patterns in biological, physical, chemical and even computational systems.
-
-### What is an emergent property?
-
-An individual cannot exhibit population growth, a single cell cannot form a tissue, a water molecule cannot form an ocean current, and we cannot assign a pressure or a temperature to a single atom of a pure substance. Likewise, a single cell of a cellular automaton cannot, on its own, determine the parity of a group of cells.
-
-In each case, the property arises at a higher level of organization as a result of the interactions among the elements at a lower level of organization (Aziz-Alaoui and Bertelle, 2009).
-
 ## Elementary cellular automata
 
-For this part of the exercise I used the NetLogo model `practica1_ejercicio1.nlogo`. I set the maximum number of iterations to 200 and the limits of both the \(x\) and \(y\) coordinates to \([-100,100]\). In the space-time diagrams, each row corresponds to the configuration of the automaton at a given time. Time increases from top to bottom.
+Cellular automata is one of my favorite topics in Computer Science. This entry is based on a undergrad report for my Angent-based modelling course at Facultad de Ciencias, UNAM.  Go check Wolfram's book *A new kind of Science* if you want to learn cool things about cellular automata and all their interesting properties. 
 
-### Classification under random initial conditions
+### What is a cellular automaton?
 
-I explored the rules using random initial conditions and periodic boundary conditions. Of the four classes in Wolfram’s classification, the one I encountered most frequently during the exploration was class 2.
+According to *Wolfram math World*, a cellular automaton 
+
+> *A cellular automaton, in the standard deterministic model, is a collection of cells on a grid, each with a state from a fixed finite set, updated simultaneously at discrete time steps by the same rule applied to a fixed finite neighborhood. The rule is applied iteratively for as many time steps as desired.*
+
+The simplest cellular automaton one can think about is the binary, one-dimensional, nearest neighbor automaton. This model is called elementaty cellular automata.
+
+### Elemtary cellular automaton have 256 rules to evolve
+One cna define $256$ rules to evolve elementary cellular automaton.
+
+Let $sᵢ(t)∈{0,1}$ be the state of the $i$-th cell at time t. The dynamics of the system are given by
+
+$$sᵢ(t+1)=f(sᵢ₋₁(t),sᵢ(t),sᵢ₊₁(t)),$$
+
+where f maps the states of three consecutive cells to one of the two possible states. All cells are updated simultaneously.
+
+Since each cell can be in two different states, there are $2³=8$ possible configurations of the neighborhood. For each of these configurations, we can assign either a zero or a one. Thus, the total number of possible rules is
+
+$$2^{2³}=256.$$
+
+This is a relatively small number of rules, such that we can, in principle, explore the dynamics associated with each of them.
+
+
+### Elementary cellular automata are classified in four classes
+
+Starting from random initial conditions, one can qualitatively distinguish four types of behavior following Wolfram's classification.
+
+- **Class I.** The system evolves towards a homogeneous state.
+- **Class II.** The system evolves towards a configuration of stationary or periodic structures.
+- **Class III.** The system exhibits irregular spatiotemporal patterns.
+- **Class IV.** The system exhibits localized structures that can propagate and interact with each other.
+
+The following diagrams show the evolution of one-dimensional cellular automata after 200 iterations. In the space-time diagrams, each row corresponds to the configuration of the automata system from $[-100,100]$ at a given time. Time increases from top to bottom. I explored the rules using random initial conditions and periodic boundary conditions. Of the four classes in Wolfram’s classification, the one I encountered most frequently during the exploration was class 2.
 
 #### Class 1. Rules 0, 40 and 224
 
@@ -100,7 +109,7 @@ At first sight, one could mistake the space-time diagrams in Figure 4 for those 
 
 To analyze whether the behavior observed in the space-time diagrams of class 3 was chaotic, I studied the sensitivity of rules 105 and 150 to initial conditions.
 
-For each rule, I generated a random initial configuration, held it fixed and let the system evolve. I then modified one bit of the same initial configuration and let the system evolve again. In particular, I changed the color of the patch at \((-77,100)\) from black to orange.
+For each rule, I generated a random initial configuration, held it fixed and let the system evolve. I then modified one bit of the same initial configuration and let the system evolve again. In particular, I changed the color of the patch at $(-77,100)$ from black to orange.
 
 I calculated the difference between the two space-time diagrams patch by patch. If a patch had the same color in both diagrams, I assigned it a difference of 0. If the colors differed, I assigned it a difference of 1. I represented the former in black and the latter in orange.
 
@@ -124,7 +133,7 @@ Both rules were sensitive to the perturbation. However, sensitivity to initial c
 
 **Boundedness.** For an iterated function, the orbit is the sequence of values obtained as we iterate the function. For a cellular automaton, the orbit is the sequence of configurations through which the automaton passes. Each cell can take only two values, so on our finite lattice the orbit is bounded.
 
-**Aperiodicity.** At first sight, the configurations in the diagrams do not seem to repeat themselves. However, for a lattice of \(N\) cells there are only \(2^N\) possible configurations. If we let the system evolve long enough, it will eventually return to a configuration it has visited before. Since the rule is deterministic, the sequence of configurations from then on will repeat itself. Thus, even if we do not observe a repetition in 200 iterations, the orbit of the finite automaton is eventually periodic.
+**Aperiodicity.** At first sight, the configurations in the diagrams do not seem to repeat themselves. However, for a lattice of $N$ cells there are only $2^N$ possible configurations. If we let the system evolve long enough, it will eventually return to a configuration it has visited before. Since the rule is deterministic, the sequence of configurations from then on will repeat itself. Thus, even if we do not observe a repetition in 200 iterations, the orbit of the finite automaton is eventually periodic.
 
 ### Computational properties
 
@@ -143,7 +152,7 @@ To study this rule in more detail, I fixed the initial configuration so that eac
 <figcaption>Figure 6. Rule 132. Random initial conditions (left), clusters of 1 to 18 cells (center) and a single cluster of unknown length (right).</figcaption>
 </figure>
 
-The clusters with an even number of cells disappeared, whereas those with an odd number were reduced to a single cell. At each iteration a cluster of two or more cells loses one cell at each end. Thus, a cluster of \(n\) cells, with \(n\) even, disappears after \(n/2\) iterations. A cluster of \(m\) cells, with \(m\) odd, is reduced to a single cell after \((m-1)/2\) iterations. This cell remains orange, giving rise to the vertical line in the diagram.
+The clusters with an even number of cells disappeared, whereas those with an odd number were reduced to a single cell. At each iteration a cluster of two or more cells loses one cell at each end. Thus, a cluster of $n$ cells, with $n$ even, disappears after $n/2$ iterations. A cluster of $m$ cells, with $m$ odd, is reduced to a single cell after $(m-1)/2$ iterations. This cell remains orange, giving rise to the vertical line in the diagram.
 
 We can now take an arbitrary number of contiguous orange cells and use rule 132 to determine whether this number is even or odd. In the example on the right of Figure 6, the initial number of orange cells was odd.
 
@@ -159,9 +168,9 @@ Under random initial conditions, rule 30 is classified as a class 3 rule. The ir
 <figcaption>Figure 7. Rule 30. Random (left) and fixed (right) initial conditions.</figcaption>
 </figure>
 
-On examining rule 30 more closely, we can describe the update as follows. First we look at the cell and its right neighbor. If both are in state 0 at time \(t\), the cell takes the state that its left neighbor had at time \(t\). Otherwise, it takes the opposite state.
+On examining rule 30 more closely, we can describe the update as follows. First we look at the cell and its right neighbor. If both are in state 0 at time $t$, the cell takes the state that its left neighbor had at time $t$. Otherwise, it takes the opposite state.
 
-If \(a\), \(b\) and \(c\) are the states of the left neighbor, the cell and the right neighbor, respectively, we can express rule 30 as a function that maps three bits to one bit (Gage, Laub and McGarry),
+If $a$, $b$ and $c$ are the states of the left neighbor, the cell and the right neighbor, respectively, we can express rule 30 as a function that maps three bits to one bit (Gage, Laub and McGarry),
 
 $$
 f(a,b,c)=(a+b+c+bc)\bmod 2.
@@ -175,15 +184,15 @@ One way of thinking about the second initial condition is that we have several o
 
 ### Cellular automata with a three-state alphabet
 
-For an elementary cellular automaton with a neighborhood of radius one and two possible states, there are 256 possible rules. To determine the state of cell \(k\) at time \(t+1\), we consider the states of cells \(k-1\), \(k\) and \(k+1\) at time \(t\). Since each cell can take two values, there are \(2^3=8\) possible configurations of the neighborhood. To each of these eight configurations we can assign either of two states for the following iteration. We therefore have \(2^8=256\) rules.
+For an elementary cellular automaton with a neighborhood of radius one and two possible states, there are 256 possible rules. To determine the state of cell $k$ at time $t+1$, we consider the states of cells $k-1$, $k$ and $k+1$ at time $t$. Since each cell can take two values, there are $2^3=8$ possible configurations of the neighborhood. To each of these eight configurations we can assign either of two states for the following iteration. We therefore have $2^8=256$ rules.
 
-We can apply the same reasoning to an automaton in which each cell can take three values, say white, gray and black, or 0, 1 and 2. We now have \(3^3=27\) configurations. Each of the 27 configurations can give rise to any of three states at the following iteration, so the number of possible rules is
+We can apply the same reasoning to an automaton in which each cell can take three values, say white, gray and black, or 0, 1 and 2. We now have $3^3=27$ configurations. Each of the 27 configurations can give rise to any of three states at the following iteration, so the number of possible rules is
 
 $$
 3^{27}=7\,625\,597\,484\,987.
 $$
 
-We can reduce this number considerably by considering *totalistic* rules, in which the next state of the cell depends only on the average of its state and those of its two nearest neighbors. The sum of the three states can take any integer value from 0 to 6. Thus, there are only seven possible averages. Assigning one of three states to each average gives us \(3^7=2,187\) rules.
+We can reduce this number considerably by considering *totalistic* rules, in which the next state of the cell depends only on the average of its state and those of its two nearest neighbors. The sum of the three states can take any integer value from 0 to 6. Thus, there are only seven possible averages. Assigning one of three states to each average gives us $3^7=2,187$ rules.
 
 ## References
 
@@ -195,4 +204,4 @@ We can reduce this number considerably by considering *totalistic* rules, in whi
 
 ---
 
-*Translated from the first two parts of my 2023 report for Modelación y simulación computacional basada en agentes, Facultad de Ciencias, Universidad Nacional Autónoma de México.*
+*Based on my 2023 report for the "Modelación y simulación computacional basada en agentes" undergraduate course at Facultad de Ciencias, Universidad Nacional Autónoma de México.*
