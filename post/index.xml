@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on Paulina R. Martin</title><link>https://paulinarmartin.github.io/post/</link><description>Recent content in Posts on Paulina R. Martin</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 19 Dec 2026 00:00:00 -0600</lastBuildDate><atom:link href="https://paulinarmartin.github.io/post/index.xml" rel="self" type="application/rss+xml"/><item><title>Intermittent localization in non-Markovian random walk models with decaying memory</title><link>https://paulinarmartin.github.io/p/intermittent-localization/</link><pubDate>Fri, 19 Dec 2025 20:09:00 +0000</pubDate><guid>https://paulinarmartin.github.io/p/intermittent-localization/</guid><description>&lt;img src="https://paulinarmartin.github.io/p/intermittent-localization/pexels-andre-vujovic.jpg" alt="Featured image of post Intermittent localization in non-Markovian random walk models with decaying memory" /&gt;&lt;p&gt;Welcome to Hugo theme Stack. This is your first post. Edit or delete it, then start writing!&lt;/p&gt;
+&lt;p&gt;For more information about this theme, check the documentation: &lt;a class="link" href="https://stack.jimmycai.com/" target="_blank" rel="noopener"
+&gt;https://stack.jimmycai.com/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Want a site like this? Check out &lt;a class="link" href="https://github.com/CaiJimmy/hugo-theme-stack-starter" target="_blank" rel="noopener"
+&gt;hugo-theme-stack-stater&lt;/a&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Photo by &lt;a class="link" href="https://unsplash.com/@pawel_czerwinski" target="_blank" rel="noopener"
+&gt;Pawel Czerwinski&lt;/a&gt; on &lt;a class="link" href="https://unsplash.com/" target="_blank" rel="noopener"
+&gt;Unsplash&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;</description></item><item><title>Conway’s Game of Life: Initial Conditions, Self-Organization and Computation</title><link>https://paulinarmartin.github.io/p/game-of-life/</link><pubDate>Sat, 19 Dec 2026 00:00:00 -0600</pubDate><guid>https://paulinarmartin.github.io/p/game-of-life/</guid><description>&lt;img src="https://paulinarmartin.github.io/p/game-of-life/torus.png" alt="Featured image of post Conway’s Game of Life: Initial Conditions, Self-Organization and Computation" /&gt;&lt;p&gt;In one of my simulations of Conway’s Game of Life, only five of the 10,000 cells were alive. The graph of the number of live cells was a horizontal line. On the lattice, however, the five cells appeared to move diagonally across the screen.&lt;/p&gt;
+&lt;p&gt;I came across this example while comparing the time it took the system to stabilize for two different initial conditions. In most of the simulations I could identify this time by looking at the number of live cells and then at the structures that remained on the lattice. In the case of the five cells, it was less clear to me what I meant by &lt;em&gt;stabilize&lt;/em&gt;.&lt;/p&gt;
+&lt;h2 id="the-game-of-life"&gt;The Game of Life
+&lt;/h2&gt;&lt;p&gt;In the &lt;a class="link" href="https://paulinarmartin.github.io/p/elementary-cellular-automata/" &gt;elementary cellular automata&lt;/a&gt; I studied previously, the state of a cell depended on its own state and those of its two nearest neighbors. In John Conway’s Game of Life, the cells occupy a two-dimensional square lattice. Each cell has eight neighbors, the four cells with which it shares an edge and the four with which it shares a vertex. Together these constitute its &lt;em&gt;Moore neighborhood&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;I implemented the Game of Life in NetLogo. At each iteration the model counted the number of live neighbors of each cell and updated all the cells simultaneously according to the following rules.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Live neighbors&lt;/th&gt;
+&lt;th&gt;Initially alive&lt;/th&gt;
+&lt;th&gt;Initially empty&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;0 or 1&lt;/td&gt;
+&lt;td&gt;Dies from isolation&lt;/td&gt;
+&lt;td&gt;Remains empty&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2&lt;/td&gt;
+&lt;td&gt;Survives&lt;/td&gt;
+&lt;td&gt;Remains empty&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;3&lt;/td&gt;
+&lt;td&gt;Survives&lt;/td&gt;
+&lt;td&gt;Becomes occupied&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4 to 8&lt;/td&gt;
+&lt;td&gt;Dies from overcrowding&lt;/td&gt;
+&lt;td&gt;Remains empty&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;I used a 100 × 100 lattice and distributed the live cells at random, initially occupying either 50% or 85% of the lattice. I also varied the boundary conditions. I used fixed boundaries, periodic boundaries in one direction (a cylinder) and periodic boundaries in both directions (a torus).&lt;/p&gt;
+&lt;h2 id="random-initial-conditions"&gt;Random initial conditions
+&lt;/h2&gt;&lt;h3 id="50-of-the-cells-occupied"&gt;50% of the cells occupied
+&lt;/h3&gt;&lt;p&gt;I ran ten simulations starting with half of the cells occupied. During the first few iterations the number of live cells decreased rapidly. Subsequently, I could distinguish groups of cells separated by increasingly large empty regions. Some of these groups disappeared, while others grew and came into contact with neighboring groups.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;align-items:center"&gt;
+&lt;img style="width:100%;height:auto" src="50-start.png" alt="Random initial configuration with half the cells alive."&gt;
+&lt;img style="width:100%;height:auto" src="50-middle.png" alt="Clusters of live cells during the simulation."&gt;
+&lt;img style="width:100%;height:auto" src="50-late.png" alt="Small groups of cells separated by empty regions."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 1. Three stages of a simulation starting with 50% of the cells occupied, in chronological order.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The time it took the system to settle varied from 710 to 1,540 iterations, with an average of 1,188. In most runs, the number of live cells eventually remained constant. The mean population I recorded was 286 cells, corresponding to 2.86% of the lattice.&lt;/p&gt;
+&lt;p&gt;In one run, however, the population continued to oscillate between approximately 350 and 370 cells. On examining the lattice, I found two &lt;em&gt;pulsars&lt;/em&gt;. A pulsar returns to its original configuration every three iterations. The number of cells that make up the pulsar varies during the cycle, hence the oscillations in the population.&lt;/p&gt;
+&lt;h3 id="85-of-the-cells-occupied"&gt;85% of the cells occupied
+&lt;/h3&gt;&lt;p&gt;Starting with 85% of the cells occupied, almost the entire lattice turned black after the first iteration. By the third iteration, at most 20 of the 10,000 cells remained alive. In approximately half of the runs the lattice was empty.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;align-items:center"&gt;
+&lt;img style="width:100%;height:auto" src="85-start.png" alt="Initial configuration with 85% of the cells alive."&gt;
+&lt;img style="width:100%;height:auto" src="85-1.png" alt="Only scattered live cells remain after one iteration."&gt;
+&lt;img style="width:100%;height:auto" src="85-2.png" alt="The lattice after two iterations."&gt;
+&lt;img style="width:100%;height:auto" src="85-3.png" alt="The lattice after three iterations."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 2. Initial configuration and the first three iterations for an initial occupancy of 85%, in reading order.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;At this initial density, most live cells had at least four live neighbors and died from overcrowding. Many of the few cells that survived the first iteration were then left with fewer than two neighbors and died from isolation.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;align-items:center"&gt;
+&lt;img style="width:100%;height:auto" src="50-count.png" alt="The population falls, fluctuates for over a thousand iterations and settles into small oscillations."&gt;
+&lt;img style="width:100%;height:auto" src="85-count.png" alt="The population drops almost to zero in the first iteration."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 3. Number of live cells as a function of time for initial occupancies of 50% and 85%, respectively. The horizontal axes span 1,750 and 10 iterations. The vertical scales also differ.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The difference between the two initial conditions is particularly apparent if we compare the time scales in Figure 3. In the time it took the second population to reach an almost empty lattice, the first population had barely begun its decline. Although we initially placed 3,500 more live cells on the second lattice, within a few iterations there were very few cells left that could interact with one another.&lt;/p&gt;
+&lt;p&gt;I observed this difference for all three choices of boundary conditions.&lt;/p&gt;
+&lt;h2 id="still-lifes-oscillators-and-gliders"&gt;Still lifes, oscillators and gliders
+&lt;/h2&gt;&lt;p&gt;Among the structures that remained on the lattice I identified blocks, beehives, loaves, boats, tubs and ponds. These are known as &lt;em&gt;still lifes&lt;/em&gt;. In a block, for example, the four live cells occupy a 2 × 2 square. Each has three live neighbors and survives. No empty cell surrounding an isolated block has three live neighbors, so the block remains unchanged.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;align-items:center"&gt;
+&lt;img style="width:100%;height:auto" src="patterns.png" alt="A block and a blinker."&gt;
+&lt;img style="width:100%;height:auto" src="still.png" alt="Beehives and a pond."&gt;
+&lt;img style="width:100%;height:auto" src="glider.png" alt="A solitary five-cell glider on an otherwise empty lattice."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 4. Configurations observed in different runs starting at 85% occupancy. A block and a blinker, beehives and a pond, and a glider, respectively.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;I also observed oscillators of period two, such as the blinker and the beacon. A blinker consists of three contiguous cells arranged along a row or a column. If we start with a horizontal blinker, the two cells at the ends die and the cells immediately above and below the central cell become occupied. One iteration later we recover the horizontal blinker. Unlike the pulsar, the blinker has the same number of live cells throughout its cycle.&lt;/p&gt;
+&lt;p&gt;The five cells I mentioned at the beginning formed a &lt;em&gt;glider&lt;/em&gt;. Like the blinker, the glider changes shape. After four iterations it recovers its original shape, displaced by one lattice spacing in each direction. What moves across the lattice is the configuration. The individual cells occupy fixed positions.&lt;/p&gt;
+&lt;p&gt;In this particular run the boundaries were periodic in both directions. There were no other live cells with which the glider could interact, and each time it crossed a boundary it reappeared on the opposite side. After some time it seemed to me that the glider was following the same path.&lt;/p&gt;
+&lt;p&gt;I did not measure the recurrence time in the simulation. We can, however, calculate it for an isolated glider on this lattice. After 100 diagonal displacements, both coordinates return to their initial values modulo 100. Each displacement takes four iterations, so we recover the original configuration after 400 iterations. Throughout this time the population graph is a horizontal line.&lt;/p&gt;
+&lt;h2 id="gospers-glider-gun"&gt;Gosper’s glider gun
+&lt;/h2&gt;&lt;p&gt;In the previous simulations I had little control over which structures would form. To study the effect of the boundaries on a moving pattern, I used the same initial configuration in all three cases. I started with Gosper’s glider gun.&lt;/p&gt;
+&lt;p&gt;The gun consists of two oscillating structures, known as queen bee shuttles, stabilized by two blocks. In the initial configuration I used, I observed the first glider at iteration 15. From then on, the gun emitted a glider every 30 iterations. The gliders moved along the same diagonal, forming a stream.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:8px;align-items:center"&gt;
+&lt;img style="width:100%;height:auto" src="fixed.png" alt="A stream of gliders approaching a fixed boundary."&gt;
+&lt;img style="width:100%;height:auto" src="cylinder.png" alt="Gliders reappear across the periodic boundary of a cylinder."&gt;
+&lt;img style="width:100%;height:auto" src="torus.png" alt="A diagonal stream of gliders returns to the gun on a torus."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 5. Gosper’s glider gun under three boundary conditions. In order, a lattice with fixed boundaries, a cylinder and a torus.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;With &lt;strong&gt;fixed boundaries&lt;/strong&gt;, the stream ended at the edge of the lattice. On the &lt;strong&gt;cylinder&lt;/strong&gt;, the gliders crossed one periodic boundary and reappeared on the opposite side.&lt;/p&gt;
+&lt;p&gt;On the &lt;strong&gt;torus&lt;/strong&gt;, the stream crossed the right boundary near the lower right corner and reappeared near the upper left corner. The gliders continued along the diagonal until they reached the gun that had produced them. The interaction destroyed the gun.&lt;/p&gt;
+&lt;p&gt;There are two different senses in which we can speak of periodicity here. The gun returns to its original configuration every 30 iterations as long as nothing interferes with it. On an unbounded, otherwise empty lattice, each time the gun completes a cycle there is one more glider. The configuration of the entire lattice therefore never repeats. On the torus I used, the gliders eventually interfered with the periodic motion of their own source.&lt;/p&gt;
+&lt;h2 id="controlling-the-initial-configuration"&gt;Controlling the initial configuration
+&lt;/h2&gt;&lt;p&gt;In the runs with random initial conditions, I identified a glider in only one of the simulations starting at 85% occupancy. With the gun I could specify where a glider would appear, the direction in which it would travel and the time interval between successive gliders. I used exactly the same update rules in both experiments.&lt;/p&gt;
+&lt;p&gt;By choosing the relative positions of two guns, for example, we can arrange for their streams to intersect. Whether two gliders actually collide will also depend on when each is emitted. In this way, the spatial arrangement and the phase of the oscillators become part of the initial conditions we need to specify.&lt;/p&gt;
+&lt;h3 id="a-turing-machine-in-the-game-of-life"&gt;A Turing machine in the Game of Life
+&lt;/h3&gt;&lt;p&gt;In the simulation on the torus, the gliders eventually destroyed the structure that produced them. In Paul Rendell’s implementation of a Turing machine, the trajectories of gliders are arranged so that their interactions with other structures allow us to store and modify information.&lt;/p&gt;
+&lt;p&gt;A Turing machine reads one symbol at a time from a tape. The symbol it reads and the current state of the machine determine which symbol it writes, the direction in which it moves along the tape and its next state. In &lt;a class="link" href="https://rendell-attic.org/gol/tm.htm" target="_blank" rel="noopener"
+&gt;the machine Rendell constructed in 2000&lt;/a&gt;, there are three states and three symbols. To carry out a single such operation, the cellular automaton evolves for 11,040 generations.&lt;/p&gt;
+&lt;figure&gt;
+&lt;img style="width:100%;height:auto" src="rendell-universal.jpg" alt="A programmable machine connected to two diagonal stacks of memory cells. One holds the input and the other the program."&gt;
+&lt;figcaption&gt;Figure 6. A later, universal Turing machine implemented in the Game of Life. Drawing by Alan McKenzie (2019, Fig. 3), adapted from Rendell (2009).&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;Consider the two diagonal rows of structures in Figure 6. Each of the repeated structures is a &lt;em&gt;memory cell&lt;/em&gt;. Here the word “cell” has a different meaning from the one we have been using so far. A single memory cell occupies many sites on the lattice and can confine up to three gliders. The presence or absence of a glider in each of three positions gives us eight possible combinations, so we can represent eight different symbols.&lt;/p&gt;
+&lt;p&gt;In the simulation with random initial conditions, I followed a glider as it moved indefinitely across an otherwise empty lattice. In the machine, a glider can remain in motion within a memory cell while the symbol stored in that cell remains unchanged. In both cases, each site on the lattice is updated by counting its eight neighbors.&lt;/p&gt;
+&lt;h2 id="reversibility"&gt;Reversibility
+&lt;/h2&gt;&lt;p&gt;One last observation follows from the simulations in which all the cells died. Given the configuration of the lattice at a particular iteration, we can determine the configuration at the following iteration. Can we also determine the configuration at the preceding one?&lt;/p&gt;
+&lt;p&gt;Consider the first iteration at which the lattice was empty. At the preceding iteration at least one cell was alive. If we let the simulation run for one more iteration, we obtain the same empty lattice, this time preceded by an empty lattice.&lt;/p&gt;
+&lt;p&gt;Thus, even in a single run, we have two different predecessors for the same configuration. The Game of Life is deterministic, but it is irreversible.&lt;/p&gt;
+&lt;h3 id="gardens-of-eden"&gt;Gardens of Eden
+&lt;/h3&gt;&lt;p&gt;In the previous example we found two predecessors for the empty lattice. There is a second way in which we can fail to reconstruct the past. We can specify a configuration for which there is no possible preceding configuration. Such a configuration is called a &lt;em&gt;Garden of Eden&lt;/em&gt;. We can draw it on the lattice at time zero, but we will never obtain it after even one iteration, regardless of our choice of initial conditions.&lt;/p&gt;
+&lt;p&gt;On the finite lattice I used in NetLogo, the two observations are related by a counting argument. There are 2&lt;sup&gt;10,000&lt;/sup&gt; possible configurations. If we list each configuration alongside its successor, the two columns have the same length. Since the empty lattice appears more than once in the second column, at least one configuration must be missing from it.&lt;/p&gt;
+&lt;p&gt;On an infinite square lattice this counting argument no longer works. The &lt;strong&gt;Garden of Eden theorem&lt;/strong&gt;, proved in two directions by Edward Moore and John Myhill, gives us a related result. A cellular automaton on this lattice has a Garden of Eden if and only if two distinct configurations that differ at only finitely many sites have the same successor.&lt;/p&gt;
+&lt;p&gt;For the Game of Life it suffices to consider an empty lattice and a lattice with a single live cell. The two configurations differ at exactly one site. The isolated cell dies and no new cells are born, so both lattices are empty after one iteration. The theorem tells us that Gardens of Eden exist, although this argument gives us no indication of what they look like.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;gap:12px"&gt;
+&lt;img src="Orphan3b.png" alt="Garden of Eden 3b by Nicolay Beluchenko."&gt;
+&lt;img src="Orphan4.png" alt="Garden of Eden 4 by Achim Flammenkamp."&gt;
+&lt;img src="Orphan13x13.png" alt="A 13 by 13 orphan by Marijn Heule and collaborators."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 7. Three examples from LifeWiki, in order of appearance. Garden of Eden 3b (Nicolay Beluchenko, 2006), Garden of Eden 4 (Achim Flammenkamp, 2004) and a 13 × 13 pattern (Marijn Heule and collaborators, 2012).&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The finite patterns in Figure 7 are called &lt;em&gt;orphans&lt;/em&gt;. Both the live and the dead cells specified in each pattern matter. No choice of cells outside the specified region can make the pattern appear after an iteration. Thus any configuration containing one of these patterns is a Garden of Eden.&lt;/p&gt;
+&lt;h2 id="references"&gt;References
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class="link" href="https://conwaylife.com/ref/lexicon/lex_p.htm#p30gun" target="_blank" rel="noopener"
+&gt;Life Lexicon. Gosper glider gun&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Rendell, P. (2000). &lt;a class="link" href="https://rendell-attic.org/gol/tm.htm" target="_blank" rel="noopener"
+&gt;A Turing Machine in Conway’s Game of Life&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;McKenzie, A. (2019). &lt;a class="link" href="https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/19103/McKenzie_2019_Axiomathes_Reality_CC.pdf?isAllowed=y&amp;amp;sequence=1#page=6" target="_blank" rel="noopener"
+&gt;Reality and Super-Reality: Properties of a Mathematical Multiverse, Figure 3&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Kari, J. &lt;a class="link" href="https://cs.ioc.ee/~silvio/2013/ca/kari-ca-notes-2011.pdf#page=26" target="_blank" rel="noopener"
+&gt;Cellular automata lecture notes, Section 2.4. Garden of Eden theorem&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://conwaylife.com/wiki/Garden_of_Eden" target="_blank" rel="noopener"
+&gt;LifeWiki. Garden of Eden&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Based on my NetLogo simulations for the 2023 course Modelación y simulación computacional basada en agentes at the Facultad de Ciencias, Universidad Nacional Autónoma de México.&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Elementary cellular automata</title><link>https://paulinarmartin.github.io/p/elementary-cellular-automata/</link><pubDate>Sat, 19 Dec 2026 00:00:00 -0600</pubDate><guid>https://paulinarmartin.github.io/p/elementary-cellular-automata/</guid><description>&lt;img src="https://paulinarmartin.github.io/p/elementary-cellular-automata/rule-150-diff.png" alt="Featured image of post Elementary cellular automata" /&gt;&lt;h2 id="elementary-cellular-automata"&gt;Elementary cellular automata
+&lt;/h2&gt;&lt;p&gt;Cellular automata is one of my favorite topics in Computer Science. This entry is based on a undergrad report for my Angent-based modelling course at Facultad de Ciencias, UNAM. Go check Wolfram&amp;rsquo;s book &lt;em&gt;A new kind of Science&lt;/em&gt; if you want to learn cool things about cellular automata and all their interesting properties.&lt;/p&gt;
+&lt;h3 id="what-is-a-cellular-automaton"&gt;What is a cellular automaton?
+&lt;/h3&gt;&lt;p&gt;According to &lt;em&gt;Wolfram math World&lt;/em&gt;, a cellular automaton&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;A cellular automaton, in the standard deterministic model, is a collection of cells on a grid, each with a state from a fixed finite set, updated simultaneously at discrete time steps by the same rule applied to a fixed finite neighborhood. The rule is applied iteratively for as many time steps as desired.&lt;/em&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The simplest cellular automaton one can think about is the binary, one-dimensional, nearest neighbor automaton. This model is called elementaty cellular automata.&lt;/p&gt;
+&lt;h3 id="elemtary-cellular-automaton-have-256-rules-to-evolve"&gt;Elemtary cellular automaton have 256 rules to evolve
+&lt;/h3&gt;&lt;p&gt;One cna define $256$ rules to evolve elementary cellular automaton.&lt;/p&gt;
+&lt;p&gt;Let $sᵢ(t)∈{0,1}$ be the state of the $i$-th cell at time t. The dynamics of the system are given by&lt;/p&gt;
+$$sᵢ(t+1)=f(sᵢ₋₁(t),sᵢ(t),sᵢ₊₁(t)),$$&lt;p&gt;where f maps the states of three consecutive cells to one of the two possible states. All cells are updated simultaneously.&lt;/p&gt;
+&lt;p&gt;Since each cell can be in two different states, there are $2³=8$ possible configurations of the neighborhood. For each of these configurations, we can assign either a zero or a one. Thus, the total number of possible rules is&lt;/p&gt;
+$$2^{2³}=256.$$&lt;p&gt;This is a relatively small number of rules, such that we can, in principle, explore the dynamics associated with each of them.&lt;/p&gt;
+&lt;h3 id="elementary-cellular-automata-are-classified-in-four-classes"&gt;Elementary cellular automata are classified in four classes
+&lt;/h3&gt;&lt;p&gt;Starting from random initial conditions, one can qualitatively distinguish four types of behavior following Wolfram&amp;rsquo;s classification.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Class I.&lt;/strong&gt; The system evolves towards a homogeneous state.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Class II.&lt;/strong&gt; The system evolves towards a configuration of stationary or periodic structures.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Class III.&lt;/strong&gt; The system exhibits irregular spatiotemporal patterns.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Class IV.&lt;/strong&gt; The system exhibits localized structures that can propagate and interact with each other.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The following diagrams show the evolution of one-dimensional cellular automata after 200 iterations. In the space-time diagrams, each row corresponds to the configuration of the automata system from $[-100,100]$ at a given time. Time increases from top to bottom. I explored the rules using random initial conditions and periodic boundary conditions. Of the four classes in Wolfram’s classification, the one I encountered most frequently during the exploration was class 2.&lt;/p&gt;
+&lt;h4 id="class-1-rules-0-40-and-224"&gt;Class 1. Rules 0, 40 and 224
+&lt;/h4&gt;&lt;p&gt;Starting from a random initial configuration, the automata in Figure 1 reach a uniform state after a few iterations. In all three cases the cells turn black. In particular, for rule 0, all the cells are already black in the second row of the diagram.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"&gt;
+&lt;img style="width:100%" src="rule-0.png" alt="Rule 0 turns black immediately."&gt;
+&lt;img style="width:100%" src="rule-40.png" alt="Rule 40 approaches a uniform state."&gt;
+&lt;img style="width:100%" src="rule-224.png" alt="Rule 224 approaches a uniform state."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 1. Class 1. Rules 0, 40 and 224, from left to right.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h4 id="class-2-rules-3-57-and-131"&gt;Class 2. Rules 3, 57 and 131
+&lt;/h4&gt;&lt;p&gt;In the space-time diagrams in Figure 2, the cells appear to be more or less “ordered.” They follow an alternating or periodic pattern. We can identify these states by following the structures that repeat themselves over time.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"&gt;
+&lt;img style="width:100%" src="rule-3.png" alt="Alternating states under rule 3."&gt;
+&lt;img style="width:100%" src="rule-57.png" alt="Repeating bands under rule 57."&gt;
+&lt;img style="width:100%" src="rule-131.png" alt="Persistent patterns under rule 131."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 2. Class 2. Rules 3, 57 and 131, from left to right.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h4 id="class-3-rules-18-22-105-and-150"&gt;Class 3. Rules 18, 22, 105 and 150
+&lt;/h4&gt;&lt;p&gt;In Figure 3 we can distinguish recurring shapes, such as triangles and curved patterns. However, these shapes appear to be distributed at random throughout the diagram. During the time I let the systems evolve, I did not observe convergence to a uniform state, nor could I identify an oscillation or a repetition of the configuration as a whole. I could not distinguish a self-similar structure in these diagrams either.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"&gt;
+&lt;img style="width:100%" src="rule-18.png" alt="Rule 18 under random initial conditions."&gt;
+&lt;img style="width:100%" src="rule-22.png" alt="Irregular triangles under rule 22."&gt;
+&lt;img style="width:100%" src="rule-105.png" alt="Rule 105 under random initial conditions."&gt;
+&lt;img style="width:100%" src="rule-150.png" alt="Rule 150 under random initial conditions."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 3. Class 3. Rules 18 and 22 above, 105 and 150 below, from left to right.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h4 id="class-4-rules-110-and-169"&gt;Class 4. Rules 110 and 169
+&lt;/h4&gt;&lt;p&gt;At first sight, one could mistake the space-time diagrams in Figure 4 for those of class 3. If we look more closely at rules 110 and 169, we see that although the structures vary in size, they tend to follow the same orientations. We can trace vertical and diagonal lines throughout the diagrams. This last observation is reminiscent of the repetitive patterns we found in class 2. In this sense, we could say that class 4 is intermediate between classes 2 and 3.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"&gt;
+&lt;img style="width:100%" src="rule-110.png" alt="Diagonal structures under rule 110."&gt;
+&lt;img style="width:100%" src="rule-169.png" alt="Oriented structures under rule 169."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 4. Class 4. Rules 110 (left) and 169 (right).&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;h3 id="sensitivity-to-initial-conditions"&gt;Sensitivity to initial conditions
+&lt;/h3&gt;&lt;p&gt;To analyze whether the behavior observed in the space-time diagrams of class 3 was chaotic, I studied the sensitivity of rules 105 and 150 to initial conditions.&lt;/p&gt;
+&lt;p&gt;For each rule, I generated a random initial configuration, held it fixed and let the system evolve. I then modified one bit of the same initial configuration and let the system evolve again. In particular, I changed the color of the patch at $(-77,100)$ from black to orange.&lt;/p&gt;
+&lt;p&gt;I calculated the difference between the two space-time diagrams patch by patch. If a patch had the same color in both diagrams, I assigned it a difference of 0. If the colors differed, I assigned it a difference of 1. I represented the former in black and the latter in orange.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"&gt;
+&lt;img style="width:100%" src="rule-105-original.png" alt="Rule 105 with the initial random configuration."&gt;
+&lt;img style="width:100%" src="rule-105-changed.png" alt="Rule 105 after changing one initial cell."&gt;
+&lt;img style="width:100%" src="rule-105-diff.png" alt="Differences between the two runs of rule 105."&gt;
+&lt;img style="width:100%" src="rule-150-original.png" alt="Rule 150 with the initial random configuration."&gt;
+&lt;img style="width:100%" src="rule-150-changed.png" alt="Rule 150 after changing one initial cell."&gt;
+&lt;img style="width:100%" src="rule-150-diff.png" alt="Differences between the two runs of rule 150."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 5. Evolution of a single-cell perturbation for rules 105 (top) and 150 (bottom). From left to right, the unperturbed system, the perturbed system and their difference. In the last column, orange cells correspond to different states and black cells to identical states.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The first thing I noticed in the last column of Figure 5 was how much the difference diagrams resembled the space-time diagrams of class 3. Changing the state of a single cell in the initial configuration produced differences that extended to other cells as the system evolved. At first sight, the distribution of these differences seemed random.&lt;/p&gt;
+&lt;p&gt;Both rules were sensitive to the perturbation. However, sensitivity to initial conditions is only one of the properties used to characterize chaotic systems. In the context of iterated functions, Feldman (2012) considers four properties. The dynamical rule is deterministic, the orbits are bounded and aperiodic, and there is sensitive dependence on initial conditions.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Determinism.&lt;/strong&gt; The functions we used to evolve the automata are deterministic. Given the states of a cell and its two nearest neighbors, the state of the cell at the following iteration is uniquely determined.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Boundedness.&lt;/strong&gt; For an iterated function, the orbit is the sequence of values obtained as we iterate the function. For a cellular automaton, the orbit is the sequence of configurations through which the automaton passes. Each cell can take only two values, so on our finite lattice the orbit is bounded.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Aperiodicity.&lt;/strong&gt; At first sight, the configurations in the diagrams do not seem to repeat themselves. However, for a lattice of $N$ cells there are only $2^N$ possible configurations. If we let the system evolve long enough, it will eventually return to a configuration it has visited before. Since the rule is deterministic, the sequence of configurations from then on will repeat itself. Thus, even if we do not observe a repetition in 200 iterations, the orbit of the finite automaton is eventually periodic.&lt;/p&gt;
+&lt;h3 id="computational-properties"&gt;Computational properties
+&lt;/h3&gt;&lt;h4 id="rule-132"&gt;Rule 132
+&lt;/h4&gt;&lt;p&gt;If we start with random initial conditions and let the system evolve, we see that some “clusters” of cells end up forming a vertical line, while others disappear after a certain number of iterations (Figure 6, left). By a cluster I mean one or more contiguous orange cells.&lt;/p&gt;
+&lt;p&gt;To study this rule in more detail, I fixed the initial configuration so that each cluster had one more cell than the preceding one. I started with one orange cell, followed by a black cell, two contiguous orange cells, a black cell, three contiguous orange cells, another black cell, and so on, until I reached a cluster of 18 orange cells (Figure 6, center).&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"&gt;
+&lt;img style="width:100%" src="rule-132-random.png" alt="Some clusters leave vertical lines."&gt;
+&lt;img style="width:100%" src="rule-132.png" alt="Every other cluster leaves a line."&gt;
+&lt;img style="width:100%" src="rule-132-test.png" alt="One cluster leaves a single line."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 6. Rule 132. Random initial conditions (left), clusters of 1 to 18 cells (center) and a single cluster of unknown length (right).&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The clusters with an even number of cells disappeared, whereas those with an odd number were reduced to a single cell. At each iteration a cluster of two or more cells loses one cell at each end. Thus, a cluster of $n$ cells, with $n$ even, disappears after $n/2$ iterations. A cluster of $m$ cells, with $m$ odd, is reduced to a single cell after $(m-1)/2$ iterations. This cell remains orange, giving rise to the vertical line in the diagram.&lt;/p&gt;
+&lt;p&gt;We can now take an arbitrary number of contiguous orange cells and use rule 132 to determine whether this number is even or odd. In the example on the right of Figure 6, the initial number of orange cells was odd.&lt;/p&gt;
+&lt;h4 id="rule-30"&gt;Rule 30
+&lt;/h4&gt;&lt;p&gt;Under random initial conditions, rule 30 is classified as a class 3 rule. The irregular behavior of this automaton has been used to generate pseudorandom numbers. In Figure 7 we can see that even when we fix a simple initial configuration, we recover much of the irregularity we observed with random initial conditions.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px"&gt;
+&lt;img style="width:100%" src="rule-30-random.png" alt="Rule 30 with a random initial configuration."&gt;
+&lt;img style="width:100%" src="rule-30-fixed.png" alt="Rule 30 with a fixed initial configuration."&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 7. Rule 30. Random (left) and fixed (right) initial conditions.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;On examining rule 30 more closely, we can describe the update as follows. First we look at the cell and its right neighbor. If both are in state 0 at time $t$, the cell takes the state that its left neighbor had at time $t$. Otherwise, it takes the opposite state.&lt;/p&gt;
+&lt;p&gt;If $a$, $b$ and $c$ are the states of the left neighbor, the cell and the right neighbor, respectively, we can express rule 30 as a function that maps three bits to one bit (Gage, Laub and McGarry),&lt;/p&gt;
+$$
+f(a,b,c)=(a+b+c+bc)\bmod 2.
+$$&lt;h3 id="evolution-of-rule-22"&gt;Evolution of rule 22
+&lt;/h3&gt;&lt;p&gt;Starting with a single active cell at the center of the lattice, we obtain a fractal pattern similar to the Sierpiński triangle. When we evolve the same rule with random initial conditions (Figure 3, top right), it is difficult to distinguish any such order.&lt;/p&gt;
+&lt;p&gt;One way of thinking about the second initial condition is that we have several orange cells whose descendants begin to interact as the system evolves. The space-time diagram we observe is the result of these interactions.&lt;/p&gt;
+&lt;h3 id="cellular-automata-with-a-three-state-alphabet"&gt;Cellular automata with a three-state alphabet
+&lt;/h3&gt;&lt;p&gt;For an elementary cellular automaton with a neighborhood of radius one and two possible states, there are 256 possible rules. To determine the state of cell $k$ at time $t+1$, we consider the states of cells $k-1$, $k$ and $k+1$ at time $t$. Since each cell can take two values, there are $2^3=8$ possible configurations of the neighborhood. To each of these eight configurations we can assign either of two states for the following iteration. We therefore have $2^8=256$ rules.&lt;/p&gt;
+&lt;p&gt;We can apply the same reasoning to an automaton in which each cell can take three values, say white, gray and black, or 0, 1 and 2. We now have $3^3=27$ configurations. Each of the 27 configurations can give rise to any of three states at the following iteration, so the number of possible rules is&lt;/p&gt;
+$$
+3^{27}=7\,625\,597\,484\,987.
+$$&lt;p&gt;We can reduce this number considerably by considering &lt;em&gt;totalistic&lt;/em&gt; rules, in which the next state of the cell depends only on the average of its state and those of its two nearest neighbors. The sum of the three states can take any integer value from 0 to 6. Thus, there are only seven possible averages. Assigning one of three states to each average gives us $3^7=2,187$ rules.&lt;/p&gt;
+&lt;h2 id="references"&gt;References
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Aziz-Alaoui, M. and Bertelle, C. (2009). &lt;em&gt;From System Complexity to Emergent Properties&lt;/em&gt;. Springer.&lt;/li&gt;
+&lt;li&gt;Feldman, D. (2012). &lt;em&gt;Chaos and Fractals: An Elementary Introduction&lt;/em&gt;.&lt;/li&gt;
+&lt;li&gt;Gage, D., Laub, E. and McGarry, B. &lt;a class="link" href="https://legacy.cs.indiana.edu/~dgerman/2005midwestNKSconference/dgelbm.pdf" target="_blank" rel="noopener"
+&gt;Cellular Automata: Is Rule 30 Random?&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Martínez, G. J., Adamatzky, A., Hoffmann, R., Désérable, D. and Zelinka, I. &lt;a class="link" href="https://content.wolfram.com/uploads/sites/13/2019/06/28-2-1.pdf" target="_blank" rel="noopener"
+&gt;On Patterns and Dynamics of Rule 22 Cellular Automaton&lt;/a&gt;. &lt;em&gt;Complex Systems&lt;/em&gt;, 28(2).&lt;/li&gt;
+&lt;li&gt;Railsback, S. F. and Grimm, V. (2019). &lt;em&gt;Agent-Based and Individual-Based Modeling: A Practical Introduction&lt;/em&gt;. 2nd ed. Princeton University Press.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Based on my 2023 report for the &amp;ldquo;Modelación y simulación computacional basada en agentes&amp;rdquo; undergraduate course at Facultad de Ciencias, Universidad Nacional Autónoma de México.&lt;/em&gt;&lt;/p&gt;</description></item><item><title>Langton’s Loop: Self-Replication in Cellular Automata</title><link>https://paulinarmartin.github.io/p/langtons-loop/</link><pubDate>Sat, 19 Dec 2026 00:00:00 -0600</pubDate><guid>https://paulinarmartin.github.io/p/langtons-loop/</guid><description>&lt;img src="https://paulinarmartin.github.io/p/langtons-loop/langton_loop_generacion6_t906.png" alt="Featured image of post Langton’s Loop: Self-Replication in Cellular Automata" /&gt;&lt;p&gt;Starting with a single loop, I counted two loops after 151 iterations, four after 302 and eight after 453. By the time the next generation had formed, there were fifteen. To account for the missing sixteenth loop, it helps to go back one generation. Of the eight loops I had counted, only seven were reproducing.&lt;/p&gt;
+&lt;h2 id="self-replication"&gt;Self-replication
+&lt;/h2&gt;&lt;p&gt;In &lt;a class="link" href="https://paulinarmartin.github.io/p/game-of-life/" &gt;Conway’s Game of Life&lt;/a&gt;, I used Gosper’s glider gun to produce a glider every 30 iterations. The distinction between the gun and the glider is important here. If we isolate one of the gliders on an empty lattice, it continues to move diagonally. In the case of Langton’s loop, the structure that separates from the parent can in turn construct another loop.&lt;/p&gt;
+&lt;p&gt;I implemented Langton’s loop in NetLogo using the transition rules and initial configuration provided in my course on agent-based modeling. I used nonperiodic boundaries. Each cell can take one of eight states. To update a cell, we consider its current state and those of its four nearest neighbors, above, below, to the left and to the right.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_0generacion.png" alt="A single square loop with a short arm."&gt;&lt;small&gt;t = 0&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_151.png" alt="Two adjacent loops with arms pointing up and right."&gt;&lt;small&gt;t = 151&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 1. The initial configuration and the first replication. One iteration corresponds to one simultaneous update of the lattice.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The different colors along the interior of the loop correspond to a sequence of states that circulates around it. At the junction with the arm, a copy of this sequence travels along the arm. The signals determine when the arm extends and when it turns through 90 degrees. As the arm grows and closes on itself, it forms a second loop in which the sequence can circulate.&lt;/p&gt;
+&lt;p&gt;In Figure 1, compare the initial loop with the two loops at iteration 151. The newly formed loop on the right has the same configuration as the one I placed on the lattice initially. The parent, on the left, has changed. Its arm now points upwards.&lt;/p&gt;
+&lt;h2 id="population-growth"&gt;Population growth
+&lt;/h2&gt;&lt;p&gt;I counted the initial loop as generation 1 and recorded the state of the system at intervals of 151 iterations. At each observation I distinguished between loops that were reproducing, those that were dying and those that were already dead. A dead loop still occupies space on the lattice, so I included it in the total.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion2_t302.png" alt="Four loops after two rounds of replication."&gt;&lt;small&gt;t = 302&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion3_t453.png" alt="Eight loops at the first appearance of a dying loop."&gt;&lt;small&gt;t = 453&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion4_t604.png" alt="Fifteen loops surrounding the first inactive loop."&gt;&lt;small&gt;t = 604&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion5_t755.png" alt="A growing group of 25 loops."&gt;&lt;small&gt;t = 755&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 2. Generations 3 through 6, in chronological order. Each panel shows the same region of the lattice.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: right"&gt;Iteration&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Generation&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Reproducing&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Dying&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Dead&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Total&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;151&lt;/td&gt;
+&lt;td style="text-align: right"&gt;2&lt;/td&gt;
+&lt;td style="text-align: right"&gt;2&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;302&lt;/td&gt;
+&lt;td style="text-align: right"&gt;3&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;453&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;td style="text-align: right"&gt;7&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;604&lt;/td&gt;
+&lt;td style="text-align: right"&gt;5&lt;/td&gt;
+&lt;td style="text-align: right"&gt;10&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;755&lt;/td&gt;
+&lt;td style="text-align: right"&gt;6&lt;/td&gt;
+&lt;td style="text-align: right"&gt;14&lt;/td&gt;
+&lt;td style="text-align: right"&gt;6&lt;/td&gt;
+&lt;td style="text-align: right"&gt;5&lt;/td&gt;
+&lt;td style="text-align: right"&gt;25&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;906&lt;/td&gt;
+&lt;td style="text-align: right"&gt;7&lt;/td&gt;
+&lt;td style="text-align: right"&gt;18&lt;/td&gt;
+&lt;td style="text-align: right"&gt;10&lt;/td&gt;
+&lt;td style="text-align: right"&gt;11&lt;/td&gt;
+&lt;td style="text-align: right"&gt;39&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;1057&lt;/td&gt;
+&lt;td style="text-align: right"&gt;8&lt;/td&gt;
+&lt;td style="text-align: right"&gt;22&lt;/td&gt;
+&lt;td style="text-align: right"&gt;14&lt;/td&gt;
+&lt;td style="text-align: right"&gt;21&lt;/td&gt;
+&lt;td style="text-align: right"&gt;57&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The counts in the last two columns can be checked by following the same group of loops over two consecutive generations. At iteration 453, one loop was dying. At iteration 604, one was dead and four were dying. At iteration 755, there were five dead loops. The same relation holds for each pair of consecutive observations in the table.&lt;/p&gt;
+&lt;p&gt;Let \(N_g\) be the total number of loops present at generation \(g\), and \(R_g\) the number reproducing. In the eight generations I recorded, the increase in the total population between successive observations was precisely the number of reproducing loops at the earlier observation,&lt;/p&gt;
+$$
+N_{g+1}-N_g=R_g.
+$$&lt;p&gt;For example, of the 39 loops present at iteration 906, 18 were reproducing. At iteration 1,057 I counted 57 loops, of which 22 were reproducing. By then, fewer than half of the structures visible on the lattice were producing new loops.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion6_t906.png" alt="A crowded center surrounded by loops with outward-pointing arms."&gt;&lt;small&gt;t = 906&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion7.png" alt="A second view of the colony with colored signals around its perimeter."&gt;&lt;small&gt;Additional snapshot&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 3. Generation 7 at iteration 906 and a second snapshot for which the iteration was not recorded.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The difference between the center and the periphery is particularly evident in Figure 3. In the center, the colored signals have disappeared from many of the loops, but their square outlines remain. Along the periphery we can still identify arms extending into unoccupied regions. As the colony grows, the space available to a particular loop depends on where it is located within the colony.&lt;/p&gt;
+&lt;h2 id="how-many-loops-continue-to-reproduce"&gt;How many loops continue to reproduce?
+&lt;/h2&gt;&lt;p&gt;In my original analysis I wrote down the number of reproducing loops in each generation,&lt;/p&gt;
+$$
+1,\;2,\;4,\;7,\;10,\;14,\;18,\;22,
+$$&lt;p&gt;and took the differences between consecutive terms,&lt;/p&gt;
+$$
+1,\;2,\;3,\;3,\;4,\;4,\;4.
+$$&lt;p&gt;The increment of three occurred twice and the increment of four occurred three times. I conjectured that an increment of five would occur four times, giving 27, 32, 37 and 42 reproducing loops in the next four generations. These values were an extrapolation. I stopped counting at generation 8.&lt;/p&gt;
+&lt;p&gt;There is a spatial limit to any such extrapolation. Allowing for the space between adjacent loops, I assigned an area of \(11\times11=121\) lattice sites to each inactive loop. Dividing the area \(A\) of the lattice by this area gives a rough estimate of the number of loops that could fit,&lt;/p&gt;
+$$
+N_{\mathrm{area}}=\left\lfloor\frac{A}{121}\right\rfloor.
+$$&lt;p&gt;My original notes specify a 100 × 100 lattice in the methods and use 22,500 sites in the calculation. The first area gives 82 loops and the second gives 185. Neither number is an observed final population. The estimate also ignores the shape of the space left along the boundaries.&lt;/p&gt;
+&lt;p&gt;Even if we knew exactly how many loops could fit on the lattice, this would tell us little about when a particular loop would stop reproducing. At iteration 604, most of the lattice was still empty, yet one loop was already dead. What mattered for that loop was the space immediately around it.&lt;/p&gt;
+&lt;h2 id="references"&gt;References
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Langton, C. G. (1984). &lt;a class="link" href="https://www.sciencedirect.com/science/article/pii/0167278984902562" target="_blank" rel="noopener"
+&gt;Self-reproduction in cellular automata&lt;/a&gt;. &lt;em&gt;Physica D: Nonlinear Phenomena&lt;/em&gt; &lt;strong&gt;10&lt;/strong&gt;, 135–144.&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://fab.cba.mit.edu/classes/865.24/topics/self_replication/Tempesti.pdf#page=3" target="_blank" rel="noopener"
+&gt;Description of Langton’s loop and its construction sequence&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Based on my NetLogo simulations for the 2023 course Modelación y simulación computacional basada en agentes at the Facultad de Ciencias, Universidad Nacional Autónoma de México.&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>

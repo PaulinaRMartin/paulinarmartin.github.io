@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Self-Replication on Paulina R. Martin</title><link>https://paulinarmartin.github.io/tags/self-replication/</link><description>Recent content in Self-Replication on Paulina R. Martin</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sat, 19 Dec 2026 00:00:00 -0600</lastBuildDate><atom:link href="https://paulinarmartin.github.io/tags/self-replication/index.xml" rel="self" type="application/rss+xml"/><item><title>Langton’s Loop: Self-Replication in Cellular Automata</title><link>https://paulinarmartin.github.io/p/langtons-loop/</link><pubDate>Sat, 19 Dec 2026 00:00:00 -0600</pubDate><guid>https://paulinarmartin.github.io/p/langtons-loop/</guid><description>&lt;img src="https://paulinarmartin.github.io/p/langtons-loop/langton_loop_generacion6_t906.png" alt="Featured image of post Langton’s Loop: Self-Replication in Cellular Automata" /&gt;&lt;p&gt;Starting with a single loop, I counted two loops after 151 iterations, four after 302 and eight after 453. By the time the next generation had formed, there were fifteen. To account for the missing sixteenth loop, it helps to go back one generation. Of the eight loops I had counted, only seven were reproducing.&lt;/p&gt;
+&lt;h2 id="self-replication"&gt;Self-replication
+&lt;/h2&gt;&lt;p&gt;In &lt;a class="link" href="https://paulinarmartin.github.io/p/game-of-life/" &gt;Conway’s Game of Life&lt;/a&gt;, I used Gosper’s glider gun to produce a glider every 30 iterations. The distinction between the gun and the glider is important here. If we isolate one of the gliders on an empty lattice, it continues to move diagonally. In the case of Langton’s loop, the structure that separates from the parent can in turn construct another loop.&lt;/p&gt;
+&lt;p&gt;I implemented Langton’s loop in NetLogo using the transition rules and initial configuration provided in my course on agent-based modeling. I used nonperiodic boundaries. Each cell can take one of eight states. To update a cell, we consider its current state and those of its four nearest neighbors, above, below, to the left and to the right.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_0generacion.png" alt="A single square loop with a short arm."&gt;&lt;small&gt;t = 0&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_151.png" alt="Two adjacent loops with arms pointing up and right."&gt;&lt;small&gt;t = 151&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 1. The initial configuration and the first replication. One iteration corresponds to one simultaneous update of the lattice.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The different colors along the interior of the loop correspond to a sequence of states that circulates around it. At the junction with the arm, a copy of this sequence travels along the arm. The signals determine when the arm extends and when it turns through 90 degrees. As the arm grows and closes on itself, it forms a second loop in which the sequence can circulate.&lt;/p&gt;
+&lt;p&gt;In Figure 1, compare the initial loop with the two loops at iteration 151. The newly formed loop on the right has the same configuration as the one I placed on the lattice initially. The parent, on the left, has changed. Its arm now points upwards.&lt;/p&gt;
+&lt;h2 id="population-growth"&gt;Population growth
+&lt;/h2&gt;&lt;p&gt;I counted the initial loop as generation 1 and recorded the state of the system at intervals of 151 iterations. At each observation I distinguished between loops that were reproducing, those that were dying and those that were already dead. A dead loop still occupies space on the lattice, so I included it in the total.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion2_t302.png" alt="Four loops after two rounds of replication."&gt;&lt;small&gt;t = 302&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion3_t453.png" alt="Eight loops at the first appearance of a dying loop."&gt;&lt;small&gt;t = 453&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion4_t604.png" alt="Fifteen loops surrounding the first inactive loop."&gt;&lt;small&gt;t = 604&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion5_t755.png" alt="A growing group of 25 loops."&gt;&lt;small&gt;t = 755&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 2. Generations 3 through 6, in chronological order. Each panel shows the same region of the lattice.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: right"&gt;Iteration&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Generation&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Reproducing&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Dying&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Dead&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Total&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;151&lt;/td&gt;
+&lt;td style="text-align: right"&gt;2&lt;/td&gt;
+&lt;td style="text-align: right"&gt;2&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;302&lt;/td&gt;
+&lt;td style="text-align: right"&gt;3&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;453&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;td style="text-align: right"&gt;7&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;604&lt;/td&gt;
+&lt;td style="text-align: right"&gt;5&lt;/td&gt;
+&lt;td style="text-align: right"&gt;10&lt;/td&gt;
+&lt;td style="text-align: right"&gt;4&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1&lt;/td&gt;
+&lt;td style="text-align: right"&gt;15&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;755&lt;/td&gt;
+&lt;td style="text-align: right"&gt;6&lt;/td&gt;
+&lt;td style="text-align: right"&gt;14&lt;/td&gt;
+&lt;td style="text-align: right"&gt;6&lt;/td&gt;
+&lt;td style="text-align: right"&gt;5&lt;/td&gt;
+&lt;td style="text-align: right"&gt;25&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;906&lt;/td&gt;
+&lt;td style="text-align: right"&gt;7&lt;/td&gt;
+&lt;td style="text-align: right"&gt;18&lt;/td&gt;
+&lt;td style="text-align: right"&gt;10&lt;/td&gt;
+&lt;td style="text-align: right"&gt;11&lt;/td&gt;
+&lt;td style="text-align: right"&gt;39&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: right"&gt;1057&lt;/td&gt;
+&lt;td style="text-align: right"&gt;8&lt;/td&gt;
+&lt;td style="text-align: right"&gt;22&lt;/td&gt;
+&lt;td style="text-align: right"&gt;14&lt;/td&gt;
+&lt;td style="text-align: right"&gt;21&lt;/td&gt;
+&lt;td style="text-align: right"&gt;57&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The counts in the last two columns can be checked by following the same group of loops over two consecutive generations. At iteration 453, one loop was dying. At iteration 604, one was dead and four were dying. At iteration 755, there were five dead loops. The same relation holds for each pair of consecutive observations in the table.&lt;/p&gt;
+&lt;p&gt;Let \(N_g\) be the total number of loops present at generation \(g\), and \(R_g\) the number reproducing. In the eight generations I recorded, the increase in the total population between successive observations was precisely the number of reproducing loops at the earlier observation,&lt;/p&gt;
+$$
+N_{g+1}-N_g=R_g.
+$$&lt;p&gt;For example, of the 39 loops present at iteration 906, 18 were reproducing. At iteration 1,057 I counted 57 loops, of which 22 were reproducing. By then, fewer than half of the structures visible on the lattice were producing new loops.&lt;/p&gt;
+&lt;figure&gt;
+&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion6_t906.png" alt="A crowded center surrounded by loops with outward-pointing arms."&gt;&lt;small&gt;t = 906&lt;/small&gt;&lt;/div&gt;
+&lt;div style="text-align:center"&gt;&lt;img style="width:100%;height:auto" src="langton_loop_generacion7.png" alt="A second view of the colony with colored signals around its perimeter."&gt;&lt;small&gt;Additional snapshot&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;figcaption&gt;Figure 3. Generation 7 at iteration 906 and a second snapshot for which the iteration was not recorded.&lt;/figcaption&gt;
+&lt;/figure&gt;
+&lt;p&gt;The difference between the center and the periphery is particularly evident in Figure 3. In the center, the colored signals have disappeared from many of the loops, but their square outlines remain. Along the periphery we can still identify arms extending into unoccupied regions. As the colony grows, the space available to a particular loop depends on where it is located within the colony.&lt;/p&gt;
+&lt;h2 id="how-many-loops-continue-to-reproduce"&gt;How many loops continue to reproduce?
+&lt;/h2&gt;&lt;p&gt;In my original analysis I wrote down the number of reproducing loops in each generation,&lt;/p&gt;
+$$
+1,\;2,\;4,\;7,\;10,\;14,\;18,\;22,
+$$&lt;p&gt;and took the differences between consecutive terms,&lt;/p&gt;
+$$
+1,\;2,\;3,\;3,\;4,\;4,\;4.
+$$&lt;p&gt;The increment of three occurred twice and the increment of four occurred three times. I conjectured that an increment of five would occur four times, giving 27, 32, 37 and 42 reproducing loops in the next four generations. These values were an extrapolation. I stopped counting at generation 8.&lt;/p&gt;
+&lt;p&gt;There is a spatial limit to any such extrapolation. Allowing for the space between adjacent loops, I assigned an area of \(11\times11=121\) lattice sites to each inactive loop. Dividing the area \(A\) of the lattice by this area gives a rough estimate of the number of loops that could fit,&lt;/p&gt;
+$$
+N_{\mathrm{area}}=\left\lfloor\frac{A}{121}\right\rfloor.
+$$&lt;p&gt;My original notes specify a 100 × 100 lattice in the methods and use 22,500 sites in the calculation. The first area gives 82 loops and the second gives 185. Neither number is an observed final population. The estimate also ignores the shape of the space left along the boundaries.&lt;/p&gt;
+&lt;p&gt;Even if we knew exactly how many loops could fit on the lattice, this would tell us little about when a particular loop would stop reproducing. At iteration 604, most of the lattice was still empty, yet one loop was already dead. What mattered for that loop was the space immediately around it.&lt;/p&gt;
+&lt;h2 id="references"&gt;References
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;Langton, C. G. (1984). &lt;a class="link" href="https://www.sciencedirect.com/science/article/pii/0167278984902562" target="_blank" rel="noopener"
+&gt;Self-reproduction in cellular automata&lt;/a&gt;. &lt;em&gt;Physica D: Nonlinear Phenomena&lt;/em&gt; &lt;strong&gt;10&lt;/strong&gt;, 135–144.&lt;/li&gt;
+&lt;li&gt;&lt;a class="link" href="https://fab.cba.mit.edu/classes/865.24/topics/self_replication/Tempesti.pdf#page=3" target="_blank" rel="noopener"
+&gt;Description of Langton’s loop and its construction sequence&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;em&gt;Based on my NetLogo simulations for the 2023 course Modelación y simulación computacional basada en agentes at the Facultad de Ciencias, Universidad Nacional Autónoma de México.&lt;/em&gt;&lt;/p&gt;</description></item></channel></rss>
